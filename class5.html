@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pen</title>
+    <style>
+        .absolute {
+            position: absolute;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .wrapper {
+            
+            height: 100%;
+            width: 100vh;
+            margin: 0 auto;
+            background-image: url('images21.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .box {
+            background-color: red;
+            width: 50px;
+            height: 50px;
+            right: 50%;
+            bottom: 50%;
+            transform: translate(50%, 50%);
+            transition: background-color 0.5s 0.25s ease, transform 1s;
+
+
+        }
+
+        .box:hover {
+            background-color: pink;
+            transform: translate(50%, 50%) scale(1.2) rotate(360deg);
+            cursor: pointer;
+        }
+
+
+        @media(min-width: 768px) {
+            .wrapper {
+                width: 300px;
+                height: 300px;
+                border: 2px solid black;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper relative">
+        <div class="box absolute">
+        </div>
+    </div>
+
+</body>
+
+</html>
