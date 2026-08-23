@@ -1,87 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Cute Rabbit</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
 
-    <title>Cute Rabbit</title>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fdf6ee;
+    margin: 0;
+    padding: 40px 20px;
+  }
 
-    <style>
-        .container {
-         display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-        }
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
 
-        h1 {
-            font-size: 36px;
-            font-weight: bold;
-            text-align: center;
-        }
+  .title {
+    font-weight: bold;
+    font-size: 36px;
+    margin: 0;
+    text-align: center;
+  }
 
-        .images {
-            display: flex;
-            gap: 12px;
-        }
+  .image-row {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+  }
 
-        .images img {
-            width: 250px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 15px;
-        }
-        
+  .image-row img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
 
-        .description {
-            font-size: 16px;
-            text-align: center;
-            max-width: 600px;
-            line-height: 1.6;
-            margin: 0 auto;
-            padding: 15px 20px;
-            border-radius: 15px;
-        }
-
-        .description {
-            font-size: 16px;
-            text-align: center;
-            line-height: 1.6;
-            margin-top: 10px;
-        }
-        .rabbit-card {
-            text-align: center;
-            width: 250px;
-        }
-    </style>
+  .description {
+    font-size: 16px;
+    text-align: center;
+    line-height: 1.5;
+    margin: 0;
+  }
+</style>
 </head>
-
 <body>
 
-    <div class="container">
+  <div class="container">
+    <h1 class="title">Cute Rabbit</h1>
 
-        <h1>Welcome to the Cute Rabbit World </h1>
-
-        <div class="images">
-            <div class="rabbit-card">
-            <img src="bunny.jfif" alt="Cute Rabbit 1">
-            <p class="description">
-                    This cute rabbit is happily eating a fresh carrot.
-                    It looks adorable and enjoys its tasty snack.
-                </p>
-            </div>
-            <div class="rabbit-card">
-            <img src="rabbit 2.jfif" alt="Cute Rabbit 2">
-             <p class="description">
-                    This funny rabbit has two pieces of bread on its head.
-                    It looks cute, funny, and playful.
-        </div>
-
-    
-
+    <div class="image-row">
+      <img src="Rabbit 2.jfif" alt="Cute rabbit 1">
+      <img src="bunny.jfif" alt="Cute rabbit 2">
     </div>
 
-</body>
+    <p class="description">
+      Meet our fluffy friend! This adorable little rabbit loves hopping around
+      the garden, munching on fresh carrots, and cuddling up for a nap in the sun.
+    </p>
+  </div>
 
+</body>
 </html>
