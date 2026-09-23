@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ankita Kandel | Code & Cloud</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+
+            --primary: #6366f1;
+
+            --secondary: #22d3ee;
+
+            --dark: #0f172a;
+
+            --dark-card: #172033;
+
+            --light: #f8fafc;
+
+            --text: #64748b;
+
+            --white: #ffffff;
+
+        }
+
+        body {
+
+            font-family: "Poppins", sans-serif;
+
+            background: var(--light);
+
+            color: var(--dark);
+
+            line-height: 1.7;
+
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+        }
+
+
+        ul {
+
+            list-style: none;
+
+        }
+
+
+        /* =========================
+   NAVBAR
+========================= */
+
+        header {
+
+            position: fixed;
+
+            width: 100%;
+
+            top: 0;
+
+            z-index: 1000;
+
+        }
+
+
+        .navbar {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: 15px auto;
+
+            padding: 15px 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: rgba(15, 23, 42, 0.96);
+
+            border-radius: 15px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+        }
+
+
+        .logo {
+
+            color: white;
+
+            font-size: 27px;
+
+            font-weight: 700;
+
+        }
+
+
+        .logo span {
+
+            color: var(--secondary);
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 23px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #dbe1ef;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--secondary);
+
+        }
+
+
+        .menu-btn {
+
+            display: none;
+
+            color: white;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================
+   HERO
+========================= */
+
+        .hero {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 130px 10% 80px;
+
+            background:
+
+                radial-gradient(circle at 80% 25%,
+                    rgba(99, 102, 241, 0.25),
+                    transparent 30%),
+
+                radial-gradient(circle at 20% 80%,
+                    rgba(34, 211, 238, 0.12),
+                    transparent 30%),
+
+                var(--dark);
+
+            color: white;
+
+        }
+
+
+        .hero-content {
+
+            max-width: 650px;
+
+        }
+
+
+        .welcome {
+
+            color: var(--secondary);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(42px, 6vw, 70px);
+
+            line-height: 1.2;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .hero h1 span {
+
+            color: var(--secondary);
+
+        }
+
+
+        .hero h2 {
+
+            color: #d7dbea;
+
+            font-size: 24px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .hero h2 span {
+
+            color: #9b9cff;
+
+        }
+
+
+        .hero-description {
+
+            color: #aeb5c8;
+
+            max-width: 620px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .hero-buttons {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .btn {
+
+            display: inline-block;
+
+            padding: 12px 25px;
+
+            border-radius: 8px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+
+        .primary-btn {
+
+            background: var(--primary);
+
+            color: white;
+
+        }
+
+
+        .primary-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 25px rgba(99, 102, 241, 0.4);
+
+        }
+
+
+        .secondary-btn {
+
+            border: 1px solid #475569;
+
+            color: white;
+
+            margin-left: 10px;
+
+        }
+
+
+        .secondary-btn:hover {
+
+            border-color: var(--secondary);
+
+            color: var(--secondary);
+
+        }
+
+
+        .social-icons {
+
+            display: flex;
+
+            gap: 20px;
+
+        }
+
+
+        .social-icons a {
+
+            color: white;
+
+            font-size: 22px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .social-icons a:hover {
+
+            color: var(--secondary);
+
+            transform: translateY(-3px);
+
+        }
+
+
+        /* =========================
+   PROFILE
+========================= */
+
+        .hero-image {
+
+            position: relative;
+
+            width: 350px;
+
+            height: 350px;
+
+        }
+
+
+        .image-circle {
+
+            width: 320px;
+
+            height: 320px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            border: 5px solid var(--primary);
+
+            box-shadow:
+
+                0 0 0 15px rgba(99, 102, 241, 0.10),
+
+                0 0 60px rgba(99, 102, 241, 0.30);
+
+        }
+
+
+        .image-circle img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        .floating-card {
+
+            position: absolute;
+
+            background: white;
+
+            color: var(--dark);
+
+            padding: 12px 18px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25);
+
+            font-weight: 600;
+
+        }
+
+
+        .floating-card i {
+
+            color: var(--primary);
+
+        }
+
+
+        .cloud-card {
+
+            top: 30px;
+
+            right: -20px;
+
+        }
+
+
+        .code-card {
+
+            bottom: 30px;
+
+            left: -30px;
+
+        }
+
+
+        /* =========================
+   GENERAL
+========================= */
+
+        .section {
+
+            padding: 100px 10%;
+
+        }
+
+
+        .section-heading {
+
+            text-align: center;
+
+            margin-bottom: 60px;
+
+        }
+
+
+        .section-heading p {
+
+            color: var(--primary);
+
+            font-size: 13px;
+
+            letter-spacing: 3px;
+
+            font-weight: 600;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 40px;
+
+        }
+
+
+        .section-heading h2 span {
+
+            color: var(--primary);
+
+        }
+
+
+        /* =========================
+   ABOUT
+========================= */
+
+        .about-container {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 70px;
+
+        }
+
+
+        .about-visual {
+
+            min-width: 300px;
+
+        }
+
+
+        .about-icon {
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+
+                linear-gradient(135deg,
+                    var(--primary),
+                    var(--secondary));
+
+            color: white;
+
+            font-size: 90px;
+
+            transform: rotate(-5deg);
+
+        }
+
+
+        .about-text h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .about-text p {
+
+            color: var(--text);
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .about-info {
+
+            display: flex;
+
+            gap: 35px;
+
+            margin-top: 25px;
+
+        }
+
+
+        .about-info strong {
+
+            color: var(--primary);
+
+        }
+
+
+        .about-info p {
+
+            margin: 0;
+
+        }
+
+
+        /* =========================
+   SKILLS
+========================= */
+
+        .skills-section {
+
+            background: #eef2ff;
+
+        }
+
+
+        .skills-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+        }
+
+
+        .skill-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.06);
+
+            transition: 0.3s;
+
+        }
+
+
+        .skill-card:hover {
+
+            transform: translateY(-8px);
+
+        }
+
+
+        .skill-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            margin: auto auto 20px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eef0ff;
+
+            color: var(--primary);
+
+            font-size: 25px;
+
+        }
+
+
+        .skill-card h3 {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .skill-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 8px;
+
+        }
+
+
+        .skill-list span {
+
+            background: #f1f5f9;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            color: var(--text);
+
+        }
+
+
+        /* =========================
+   PROJECTS
+========================= */
+
+        .projects-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 30px;
+
+        }
+
+
+        .project-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.07);
+
+            transition: 0.3s;
+
+        }
+
+
+        .project-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.12);
+
+        }
+
+
+        .project-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #eef0ff;
+
+            color: var(--primary);
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .project-card h3 {
+
+            font-size: 21px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .project-card p {
+
+            color: var(--text);
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .project-tags {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .project-tags span {
+
+            padding: 5px 12px;
+
+            border-radius: 20px;
+
+            background: #eef0ff;
+
+            color: var(--primary);
+
+            font-size: 12px;
+
+        }
+
+
+        .project-link {
+
+            color: var(--primary);
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+   CERTIFICATIONS
+========================= */
+
+        .certificates-section {
+
+            background: var(--dark);
+
+            color: white;
+
+        }
+
+
+        .certificates-section .section-heading h2 {
+
+            color: white;
+
+        }
+
+
+        .certificate-grid {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .certificate-card {
+
+            display: flex;
+
+            gap: 20px;
+
+            align-items: center;
+
+            background: var(--dark-card);
+
+            padding: 25px;
+
+            border: 1px solid #29324b;
+
+            border-radius: 15px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .certificate-card:hover {
+
+            border-color: var(--primary);
+
+            transform: translateY(-5px);
+
+        }
+
+
+        .certificate-icon {
+
+            min-width: 60px;
+
+            height: 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #252d45;
+
+            color: var(--secondary);
+
+            font-size: 25px;
+
+        }
+
+
+        .certificate-card h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .certificate-card p {
+
+            color: #aeb5c8;
+
+            font-size: 14px;
+
+        }
+
+
+        .certificate-card small {
+
+            color: var(--secondary);
+
+        }
+
+
+        /* =========================
+   EXPERIENCE
+========================= */
+
+        .timeline {
+
+            max-width: 800px;
+
+            margin: auto;
+
+            border-left:
+                2px solid #dbe1eb;
+
+            padding-left: 35px;
+
+        }
+
+
+        .timeline-item {
+
+            position: relative;
+
+        }
+
+
+        .timeline-dot {
+
+            width: 15px;
+
+            height: 15px;
+
+            background: var(--primary);
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            left: -43px;
+
+            top: 5px;
+
+            box-shadow:
+                0 0 0 5px #eeeeff;
+
+        }
+
+
+        .timeline-content {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.07);
+
+        }
+
+
+        .date {
+
+            color: var(--primary);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .timeline-content h3 {
+
+            font-size: 23px;
+
+        }
+
+
+        .timeline-content h4 {
+
+            color: var(--text);
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .timeline-content p {
+
+            color: var(--text);
+
+        }
+
+
+        /* =========================
+   EDUCATION
+========================= */
+
+        .education-section {
+
+            background: #eef2ff;
+
+        }
+
+
+        .education-card {
+
+            max-width: 850px;
+
+            margin: auto;
+
+            display: flex;
+
+            gap: 25px;
+
+            align-items: center;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.07);
+
+        }
+
+
+        .education-icon {
+
+            min-width: 70px;
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background: #eef0ff;
+
+            color: var(--primary);
+
+            font-size: 30px;
+
+        }
+
+
+        .education-card h3 {
+
+            font-size: 21px;
+
+        }
+
+
+        .education-card h4 {
+
+            color: var(--primary);
+
+            margin: 5px 0;
+
+        }
+
+
+        .education-card p {
+
+            color: var(--text);
+
+        }
+
+
+        /* =========================
+   CONTACT
+========================= */
+
+        .contact-container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 60px;
+
+        }
+
+
+        .contact-text h3 {
+
+            font-size: 27px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .contact-text>p {
+
+            color: var(--text);
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .contact-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin: 20px 0;
+
+        }
+
+
+        .contact-item i {
+
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eef0ff;
+
+            color: var(--primary);
+
+            border-radius: 10px;
+
+        }
+
+
+        .contact-item strong {
+
+            font-size: 14px;
+
+        }
+
+
+        .contact-item p {
+
+            color: var(--text);
+
+        }
+
+
+        .contact-item a {
+
+            color: var(--text);
+
+        }
+
+
+        .contact-item a:hover {
+
+            color: var(--primary);
+
+        }
+
+
+        /* =========================
+   CONTACT FORM
+========================= */
+
+        .contact-form {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .contact-form input,
+
+        .contact-form textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-bottom: 15px;
+
+            border: 1px solid #dbe1eb;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            resize: none;
+
+        }
+
+
+        .contact-form input:focus,
+
+        .contact-form textarea:focus {
+
+            border-color: var(--primary);
+
+        }
+
+
+        .contact-form button {
+
+            width: 100%;
+
+            border: none;
+
+        }
+
+
+        /* =========================
+   FOOTER
+========================= */
+
+        footer {
+
+            background: var(--dark);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 40px 20px;
+
+        }
+
+
+        .footer-logo {
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+        }
+
+
+        .footer-logo span {
+
+            color: var(--secondary);
+
+        }
+
+
+        .footer-social {
+
+            margin: 20px 0;
+
+        }
+
+
+        .footer-social a {
+
+            color: white;
+
+            font-size: 20px;
+
+            margin: 0 10px;
+
+        }
+
+
+        .footer-social a:hover {
+
+            color: var(--secondary);
+
+        }
+
+
+        .copyright {
+
+            color: #7f879c;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================
+   RESPONSIVE
+========================= */
+
+        @media (max-width: 950px) {
+
+
+            .nav-links {
+
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: var(--dark);
+
+                flex-direction: column;
+
+                align-items: center;
+
+                padding: 25px;
+
+                display: none;
+
+                border-radius: 0 0 15px 15px;
+
+            }
+
+
+            .nav-links.active {
+
+                display: flex;
+
+            }
+
+
+            .menu-btn {
+
+                display: block;
+
+            }
+
+
+            .hero {
+
+                flex-direction: column;
+
+                text-align: center;
+
+            }
+
+
+            .hero-image {
+
+                margin-top: 60px;
+
+            }
+
+
+            .social-icons {
+
+                justify-content: center;
+
+            }
+
+
+            .about-container {
+
+                flex-direction: column;
+
+                text-align: center;
+
+            }
+
+
+            .about-info {
+
+                justify-content: center;
+
+            }
+
+
+            .skills-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .contact-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+
+            .section {
+
+                padding: 70px 6%;
+
+            }
+
+
+            .hero {
+
+                padding: 120px 6% 60px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 40px;
+
+            }
+
+
+            .hero h2 {
+
+                font-size: 20px;
+
+            }
+
+
+            .hero-image {
+
+                transform: scale(0.8);
+
+            }
+
+
+            .skills-grid,
+
+            .projects-grid,
+
+            .certificate-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .about-info {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+            }
+
+
+            .about-icon {
+
+                width: 250px;
+
+                height: 250px;
+
+            }
+
+
+            .education-card {
+
+                flex-direction: column;
+
+                text-align: center;
+
+            }
+
+
+            .certificate-card {
+
+                align-items: flex-start;
+
+            }
+
+        }
+    </style>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                AK<span>.</span>
+            </a>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#certifications">Certificates</a>
+                </li>
+
+                <li>
+                    <a href="#experience">Experience</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+
+            <div class="menu-btn" id="menuBtn">
+
+                <i class="fas fa-bars"></i>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+
+        <div class="hero-content">
+
+            <p class="welcome">
+                WELCOME TO MY PORTFOLIO
+            </p>
+
+
+            <h1>
+
+                Hi, I'm
+                <span>Ankita Kandel</span>
+
+            </h1>
+
+
+            <h2>
+
+                BSIT Student &
+                <span>Aspiring Cloud Professional</span>
+
+            </h2>
+
+
+            <p class="hero-description">
+
+                I am an Information Technology student passionate
+                about cloud computing, programming, networking,
+                cybersecurity and technology.
+
+                I enjoy learning new technologies and building
+                practical solutions while developing my skills
+                for a future career in the cloud field.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn primary-btn">
+
+                    View My Work
+
+                </a>
+
+
+                <a href="#contact" class="btn secondary-btn">
+
+                    Contact Me
+
+                </a>
+
+            </div>
+
+
+            <div class="social-icons">
+
+                <a href="https://www.linkedin.com/in/ankitakandel/" target="_blank">
+
+                    <i class="fab fa-linkedin"></i>
+
+                </a>
+
+
+                <a href="https://github.com/" target="_blank">
+
+                    <i class="fab fa-github"></i>
+
+                </a>
+
+
+                <a href="mailto:ankitakandel125@gmail.com">
+
+                    <i class="fas fa-envelope"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="hero-image">
+
+            <div class="image-circle">
+
+                <!--
+            Put your photo here:
+
+            images/profile.jpg
+            -->
+
+                <img src="my pic.jfif" alt="Ankita Kandel">
+
+            </div>
+
+
+            <div class="floating-card cloud-card">
+
+                <i class="fas fa-cloud"></i>
+
+                <span>Cloud</span>
+
+            </div>
+
+
+            <div class="floating-card code-card">
+
+                <i class="fas fa-code"></i>
+
+                <span>Technology</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="section" id="about">
+
+
+        <div class="section-heading">
+
+            <p>GET TO KNOW ME</p>
+
+            <h2>
+                About <span>Me</span>
+            </h2>
+
+        </div>
+
+
+
+        <div class="about-container">
+
+
+            <div class="about-visual">
+
+                <div class="about-icon">
+
+                    <i class="fas fa-laptop-code"></i>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="about-text">
+
+                <h3>
+                    Passionate about Cloud Computing
+                    and Technology.
+                </h3>
+
+
+                <p>
+
+                    I am a Bachelor of Science in Information
+                    Technology student with a strong interest
+                    in cloud computing and modern technology.
+
+                </p>
+
+
+                <p>
+
+                    I am also interested in programming,
+                    networking, cybersecurity and database
+                    systems. I enjoy learning through practical
+                    projects and continuously improving my
+                    technical and professional skills.
+
+                </p>
+
+
+                <p>
+
+                    My career goal is to build strong expertise
+                    in cloud technologies and develop a
+                    successful career in the cloud computing
+                    field.
+
+                </p>
+
+
+                <div class="about-info">
+
+
+                    <div>
+
+                        <strong>Education</strong>
+
+                        <p>BSIT Student</p>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>Interest</strong>
+
+                        <p>Cloud Computing</p>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>Location</strong>
+
+                        <p>Nepal</p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= SKILLS ================= -->
+
+    <section class="section skills-section" id="skills">
+
+
+        <div class="section-heading">
+
+            <p>WHAT I KNOW</p>
+
+            <h2>
+                My <span>Skills</span>
+            </h2>
+
+        </div>
+
+
+
+        <div class="skills-grid">
+
+
+            <!-- CLOUD -->
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+
+                    <i class="fas fa-cloud"></i>
+
+                </div>
+
+
+                <h3>
+                    Cloud Computing
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span>AWS</span>
+
+                    <span>Azure</span>
+
+                    <span>Cloud Fundamentals</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROGRAMMING -->
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+
+                    <i class="fas fa-code"></i>
+
+                </div>
+
+
+                <h3>
+                    Programming
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span>C</span>
+
+                    <span>SQL</span>
+
+                    <span>Programming Fundamentals</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MICROSOFT -->
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+
+                    <i class="fab fa-microsoft"></i>
+
+                </div>
+
+
+                <h3>
+                    Microsoft Tools
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span>Microsoft PowerPoint</span>
+
+                    <span>Office Support</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMMUNICATION -->
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+
+                    <i class="fas fa-comments"></i>
+
+                </div>
+
+
+                <h3>
+                    Communication
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span>Presentation Skills</span>
+
+                    <span>Public Speaking</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SUPPORT -->
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+
+                    <i class="fas fa-headset"></i>
+
+                </div>
+
+
+                <h3>
+                    Support Skills
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span>Support Services</span>
+
+                    <span>Office Support</span>
+
+                    <span>Administrative Assistance</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- NETWORKING -->
+
+            <div class="skill-card">
+
+                <div class="skill-icon">
+
+                    <i class="fas fa-network-wired"></i>
+
+                </div>
+
+
+                <h3>
+                    IT & Networking
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span>Networking Basics</span>
+
+                    <span>IP Addressing</span>
+
+                    <span>Technology Fundamentals</span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PROJECTS ================= -->
+
+    <section class="section" id="projects">
+
+
+        <div class="section-heading">
+
+            <p>MY WORK</p>
+
+            <h2>
+                Featured <span>Projects</span>
+            </h2>
+
+        </div>
+
+
+
+        <div class="projects-grid">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card">
+
+
+                <div class="project-icon">
+
+                    <i class="fas fa-database"></i>
+
+                </div>
+
+
+                <h3>
+                    Event Management System
+                </h3>
+
+
+                <p>
+
+                    A database system designed to manage events,
+                    venues, customers, tickets, artists, vendors,
+                    payments and event profit/loss reports.
+
+                </p>
+
+
+                <div class="project-tags">
+
+                    <span>MySQL</span>
+
+                    <span>SQL</span>
+
+                    <span>Database</span>
+
+                </div>
+
+
+                <a href="#" class="project-link">
+
+                    View Project
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card">
+
+
+                <div class="project-icon">
+
+                    <i class="fas fa-network-wired"></i>
+
+                </div>
+
+
+                <h3>
+                    Company Network Design
+                </h3>
+
+
+                <p>
+
+                    Designed a company network using routers,
+                    switches, VLANs, IP addressing and
+                    Cisco Packet Tracer.
+
+                </p>
+
+
+                <div class="project-tags">
+
+                    <span>Cisco</span>
+
+                    <span>Networking</span>
+
+                    <span>Packet Tracer</span>
+
+                </div>
+
+
+                <a href="#" class="project-link">
+
+                    View Project
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card">
+
+
+                <div class="project-icon">
+
+                    <i class="fas fa-cloud-arrow-up"></i>
+
+                </div>
+
+
+                <h3>
+                    AWS Cloud Infrastructure
+                </h3>
+
+
+                <p>
+
+                    A cloud networking project exploring AWS
+                    VPC, subnets, IP addressing, routing and
+                    basic cloud security concepts.
+
+                </p>
+
+
+                <div class="project-tags">
+
+                    <span>AWS</span>
+
+                    <span>VPC</span>
+
+                    <span>Cloud</span>
+
+                </div>
+
+
+                <a href="#" class="project-link">
+
+                    View Project
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- PROJECT 4 -->
+
+            <div class="project-card">
+
+
+                <div class="project-icon">
+
+                    <i class="fas fa-shield-halved"></i>
+
+                </div>
+
+
+                <h3>
+                    Cybersecurity Learning Lab
+                </h3>
+
+
+                <p>
+
+                    A learning project focused on cybersecurity
+                    concepts, security monitoring, logs,
+                    alerts and SIEM fundamentals.
+
+                </p>
+
+
+                <div class="project-tags">
+
+                    <span>Cybersecurity</span>
+
+                    <span>Linux</span>
+
+                    <span>SIEM</span>
+
+                </div>
+
+
+                <a href="#" class="project-link">
+
+                    View Project
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CERTIFICATIONS ================= -->
+
+    <section class="section certificates-section" id="certifications">
+
+
+        <div class="section-heading">
+
+            <p>MY ACHIEVEMENTS</p>
+
+            <h2>
+                Certifi<span>cations</span>
+            </h2>
+
+        </div>
+
+
+
+        <div class="certificate-grid">
+
+
+            <!-- AWS -->
+
+            <div class="certificate-card">
+
+
+                <div class="certificate-icon">
+
+                    <i class="fab fa-aws"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        AWS Certified Cloud Practitioner
+                    </h3>
+
+
+                    <p>
+                        Amazon Web Services (AWS)
+                    </p>
+
+
+                    <small>
+                        Cloud Computing • AWS • Cloud Security
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AZURE -->
+
+            <div class="certificate-card">
+
+
+                <div class="certificate-icon">
+
+                    <i class="fab fa-microsoft"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Microsoft Certified:
+                        Azure Fundamentals
+                    </h3>
+
+
+                    <p>
+                        Simplilearn
+                    </p>
+
+
+                    <small>
+                        Issued September 2026
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- GOOGLE VIDS -->
+
+            <div class="certificate-card">
+
+
+                <div class="certificate-icon">
+
+                    <i class="fas fa-video"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Create Engaging Video
+                        with Google Vids
+                    </h3>
+
+
+                    <p>
+                        Simplilearn
+                    </p>
+
+
+                    <small>
+                        Issued August 2026
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MUN -->
+
+            <div class="certificate-card">
+
+
+                <div class="certificate-icon">
+
+                    <i class="fas fa-globe"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Karnali Model United Nation
+                    </h3>
+
+
+                    <p>
+                        Youth Thinkers' Society
+                    </p>
+
+
+                    <small>
+                        Model United Nations
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= EXPERIENCE ================= -->
+
+    <section class="section" id="experience">
+
+
+        <div class="section-heading">
+
+            <p>MY JOURNEY</p>
+
+            <h2>
+                Work <span>Experience</span>
+            </h2>
+
+        </div>
+
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+
+                <div class="timeline-dot"></div>
+
+
+                <div class="timeline-content">
+
+
+                    <span class="date">
+
+                        June 2024 – July 2024
+
+                    </span>
+
+
+                    <h3>
+                        Assistant Intern
+                    </h3>
+
+
+                    <h4>
+                        Janakalyan Saccos
+                    </h4>
+
+
+                    <p>
+
+                        Gained practical workplace experience
+                        while developing professional communication,
+                        office support, teamwork and administrative
+                        skills.
+
+                    </p>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= EDUCATION ================= -->
+
+    <section class="section education-section">
+
+
+        <div class="section-heading">
+
+            <p>MY EDUCATION</p>
+
+            <h2>
+                Education
+            </h2>
+
+        </div>
+
+
+
+        <div class="education-card">
+
+
+            <div class="education-icon">
+
+                <i class="fas fa-graduation-cap"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Bachelor of Science in
+                    Information Technology
+                </h3>
+
+
+                <h4>
+                    Westcliff University
+                </h4>
+
+
+                <p>
+
+                    Currently pursuing my studies in Information
+                    Technology with an interest in cloud computing,
+                    programming, networking and cybersecurity.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="section contact-section" id="contact">
+
+
+        <div class="section-heading">
+
+            <p>LET'S CONNECT</p>
+
+            <h2>
+                Get In <span>Touch</span>
+            </h2>
+
+        </div>
+
+
+
+        <div class="contact-container">
+
+
+            <div class="contact-text">
+
+
+                <h3>
+                    Let's connect and build something great.
+                </h3>
+
+
+                <p>
+
+                    I am interested in building my career
+                    in cloud computing and technology.
+
+                    I am always interested in learning,
+                    connecting with other professionals and
+                    exploring opportunities in the IT field.
+
+                </p>
+
+
+
+                <div class="contact-details">
+
+
+                    <!-- EMAIL -->
+
+                    <div class="contact-item">
+
+                        <i class="fas fa-envelope"></i>
+
+
+                        <div>
+
+                            <strong>Email</strong>
+
+                            <p>
+
+                                <a href="mailto:ankitakandel125@gmail.com">
+
+                                    ankitakandel125@gmail.com
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="contact-item">
+
+                        <i class="fas fa-phone"></i>
+
+
+                        <div>
+
+                            <strong>Phone</strong>
+
+                            <p>
+
+                                <a href="tel:9768910915">
+
+                                    9768910915
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LOCATION -->
+
+                    <div class="contact-item">
+
+                        <i class="fas fa-location-dot"></i>
+
+
+                        <div>
+
+                            <strong>Location</strong>
+
+                            <p>
+                                Nepal
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LINKEDIN -->
+
+                    <div class="contact-item">
+
+                        <i class="fab fa-linkedin"></i>
+
+
+                        <div>
+
+                            <strong>LinkedIn</strong>
+
+                            <p>
+
+                                <a href="https://www.linkedin.com/in/ankitakandel/" target="_blank">
+
+                                    linkedin.com/in/ankitakandel
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CONTACT FORM -->
+
+            <form class="contact-form" id="contactForm">
+
+
+                <input type="text" placeholder="Your Name" required>
+
+
+                <input type="email" placeholder="Your Email" required>
+
+
+                <textarea rows="6" placeholder="Your Message" required>
+            </textarea>
+
+
+                <button type="submit" class="btn primary-btn">
+
+                    Send Message
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+
+        <div class="footer-logo">
+
+            AK<span>.</span>
+
+        </div>
+
+
+        <p>
+
+            Ankita Kandel | Code & Cloud
+
+        </p>
+
+
+        <div class="footer-social">
+
+
+            <a href="https://www.linkedin.com/in/ankitakandel/" target="_blank">
+
+                <i class="fab fa-linkedin"></i>
+
+            </a>
+
+
+            <a href="https://github.com/" target="_blank">
+
+                <i class="fab fa-github"></i>
+
+            </a>
+
+
+            <a href="mailto:ankitakandel125@gmail.com">
+
+                <i class="fas fa-envelope"></i>
+
+            </a>
+
+
+        </div>
+
+
+        <p class="copyright">
+
+            © 2026 Ankita Kandel.
+            All Rights Reserved.
+
+        </p>
+
+
+    </footer>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
